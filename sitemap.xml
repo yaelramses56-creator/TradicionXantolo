@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://yaelramses56-creator.github.io/TradicionXantolo/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://yaelramses56-creator.github.io/TradicionXantolo/#/catalogo/mascaras-de-madera</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yaelramses56-creator.github.io/TradicionXantolo/#/catalogo/mascaras-de-cartoneria</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yaelramses56-creator.github.io/TradicionXantolo/#/catalogo/kits-de-cuadrilla</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yaelramses56-creator.github.io/TradicionXantolo/#/catalogo/vestuario-de-viejos</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yaelramses56-creator.github.io/TradicionXantolo/#/catalogo/sombreros-y-chirriones</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yaelramses56-creator.github.io/TradicionXantolo/#/catalogo/mascaras-de-madera?item=1</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://itefhoxpwpreztunzeac.supabase.co/storage/v1/object/public/imagenes-productos/prod_1794241057611.png</image:loc>
+      <image:title>Máscara de Diablo de Madera Artesanal - Xantolo Huasteca</image:title>
+      <image:caption>Máscara tradicional de diablo Xantolo tallada en madera de pemuche</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yaelramses56-creator.github.io/TradicionXantolo/#/catalogo/mascaras-de-madera?item=2</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://itefhoxpwpreztunzeac.supabase.co/storage/v1/object/public/imagenes-productos/prod_1794241517770.jpg</image:loc>
+      <image:title>Máscara de Viejo Tradicional en Madera de Cedro</image:title>
+      <image:caption>Máscara de Viejo Huehue tallada en madera de cedro para Xantolo</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yaelramses56-creator.github.io/TradicionXantolo/#/catalogo/mascaras-de-cartoneria?item=3</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://itefhoxpwpreztunzeac.supabase.co/storage/v1/object/public/imagenes-productos/prod_1794241918783.jpg</image:loc>
+      <image:title>Máscara de Calavera Artesanal en Cartonería Huasteca</image:title>
+      <image:caption>Máscara de calavera de cartonería pintada a mano para Xantolo</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yaelramses56-creator.github.io/TradicionXantolo/#/catalogo/kits-de-cuadrilla?item=4</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://itefhoxpwpreztunzeac.supabase.co/storage/v1/object/public/imagenes-productos/prod_1794242835159.jpg</image:loc>
+      <image:title>Kit Completo de Cuadrilla Xantolo con Sombrero y Chirrión</image:title>
+      <image:caption>Kit completo de vestuario para viejo de cuadrilla Xantolo</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yaelramses56-creator.github.io/TradicionXantolo/#/catalogo/vestuario-de-viejos?item=5</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://itefhoxpwpreztunzeac.supabase.co/storage/v1/object/public/imagenes-productos/prod_1794243002847.jpg</image:loc>
+      <image:title>Traje Tradicional para Cuadrilla de Xantolo</image:title>
+      <image:caption>Vestuario bordado para personaje de cuadrilla Xantolo en Jaltocán</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yaelramses56-creator.github.io/TradicionXantolo/#/catalogo/sombreros-y-chirriones?item=6</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://itefhoxpwpreztunzeac.supabase.co/storage/v1/object/public/imagenes-productos/prod_1794243157825.jpg</image:loc>
+      <image:title>Chirrón de Cuero Trenzado 2m - Tradición Xantolo</image:title>
+      <image:caption>Chirrón látigo de cuero trenzado para cuadrillas de Xantolo</image:caption>
+    </image:image>
+  </url>
+</urlset>
