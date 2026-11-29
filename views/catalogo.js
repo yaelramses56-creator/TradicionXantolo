@@ -166,11 +166,11 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
                         El Arte del Tallado en Madera de Pemuche y Cedro
                     </h2>
                     <p class="text-xs md:text-sm text-stone-300 font-medium leading-relaxed">
-                        Conoce cómo los maestros mascareros de Tehuetlán y Chililico transforman la madera en piezas únicas para las comparsas y cuadrillas de viejos durante la fiesta de Xantolo.
+                        Conoce cómo los maestros mascareros de Tempoal transforman la madera en piezas únicas para las comparsas y cuadrillas de viejos durante la fiesta de Xantolo.
                     </p>
                     <div class="pt-2 border-t border-stone-800 flex items-center justify-between text-[11px] text-stone-400 font-bold">
-                        <span><i class="fa-solid fa-location-dot text-orange-500 mr-1"></i> Huasteca Hidalguense</span>
-                        <span><i class="fa-regular fa-clock text-orange-500 mr-1"></i> Duración: 01:30 min</span>
+                        <span><i class="fa-solid fa-location-dot text-orange-500 mr-1"></i> Huasteca Veracruzana</span>
+                        <span><i class="fa-regular fa-clock text-orange-500 mr-1"></i> Duración: 00:41 min</span>
                     </div>
                 </div>
             </div>
@@ -180,7 +180,7 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
               "@context": "https://schema.org",
               "@type": "VideoObject",
               "name": "El Arte del Tallado en Madera de Pemuche y Cedro - Tradición Xantolo",
-              "description": "Proceso artesanal de tallado de máscaras de viejos y huehues por maestros artesanos de la Huasteca Hidalguense para la celebración de Xantolo.",
+              "description": "Proceso artesanal de tallado de máscaras de viejos y huehues por maestros artesanos de la Huasteca para la celebración de Xantolo.",
               "thumbnailUrl": [
                 "https://img.youtube.com/vi/v05IMmtIxOk/hqdefault.jpg"
               ],
