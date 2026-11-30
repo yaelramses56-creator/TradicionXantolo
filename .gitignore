@@ -1,0 +1,13 @@
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs y temporales
+*.log
+*.tmp
+
+# Dependencias y entornos locales
+node_modules/
+.env
+.env.local

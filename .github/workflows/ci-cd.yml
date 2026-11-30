@@ -1,0 +1,147 @@
+name: CI/CD Tradicion Xantolo
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # =========================================================================
+  # JOB 1 (CI): Pruebas de Integración, Sintaxis JS, Validación XML y SEO
+  # =========================================================================
+  integracion-y-pruebas:
+    name: "CI - Pruebas de Integración y Calidad"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verificar archivos críticos de la plataforma
+        run: |
+          archivos_criticos=(
+            "index.html"
+            "admin/index.html"
+            "robots.txt"
+            "sitemap.xml"
+            "js/app.js"
+            "js/db.js"
+            "views/catalogo.js"
+            "views/blog.js"
+            "admin/js/inventario.js"
+          )
+          for archivo in "${archivos_criticos[@]}"; do
+            if [ ! -f "$archivo" ]; then
+              echo "ERROR: Falta archivo crítico -> $archivo"
+              exit 1
+            fi
+            echo "OK: $archivo presente"
+          done
+
+      - name: Validar sintaxis de todos los módulos JavaScript
+        run: |
+          set -e
+          while IFS= read -r -d '' archivo; do
+            echo "Verificando sintaxis JS: $archivo"
+            node --check "$archivo"
+          done < <(find . -name "*.js" -not -path "./.git/*" -not -path "./node_modules/*" -print0)
+          echo "Todos los archivos JavaScript pasaron la validación de sintaxis."
+
+      - name: Validar estructura XML del Sitemap
+        run: |
+          python3 -c "import xml.etree.ElementTree as ET; tree = ET.parse('sitemap.xml'); urls = tree.getroot(); print(f'Sitemap XML válido con {len(urls)} entradas URL.')"
+
+      - name: Validar etiquetas SEO, Analítica y ausencia de rutas locales en HTML
+        run: |
+          set -e
+          grep -qi "<title>" index.html
+          grep -qi 'name="description"' index.html
+          grep -qi "googletagmanager.com/gtag/js" index.html
+          grep -qi "google-site-verification" index.html
+          grep -qi "Disallow: /admin/" robots.txt
+
+          if grep -qiE "file:///|C:/xampp" index.html admin/index.html; then
+            echo "ERROR: Se detectaron rutas locales rotas en los archivos HTML."
+            exit 1
+          fi
+          echo "Validación de integridad HTML, SEO y Analítica aprobada."
+
+  # =========================================================================
+  # JOB 2 (CD): Despliegue Continuo a Producción (solo en rama main)
+  # =========================================================================
+  despliegue-continuo:
+    name: "CD - Despliegue a GitHub Pages"
+    needs: integracion-y-pruebas
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Descargar código validado
+        uses: actions/checkout@v4
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empaquetar artefacto web de producción
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Publicar en entorno de producción
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  # =========================================================================
+  # JOB 3 (Post-Despliegue): Smoke Test HTTP 200 en Producción
+  # =========================================================================
+  smoke-test-produccion:
+    name: "Verificación Post-Despliegue (HTTP 200)"
+    needs: despliegue-continuo
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Esperar propagación del CDN de GitHub Pages
+        run: sleep 10
+
+      - name: Verificar disponibilidad HTTP 200 en rutas críticas
+        run: |
+          set -e
+          BASE_URL="https://yaelramses56-creator.github.io/TradicionXantolo"
+          rutas=(
+            "/"
+            "/robots.txt"
+            "/sitemap.xml"
+            "/admin/"
+          )
+          for ruta in "${rutas[@]}"; do
+            CODIGO=$(curl -s -o /dev/null -w "%{http_code}" "${BASE_URL}${ruta}")
+            echo "GET ${BASE_URL}${ruta} -> HTTP ${CODIGO}"
+            if [ "$CODIGO" -ne 200 ]; then
+              echo "ERROR: La ruta ${ruta} respondió con HTTP ${CODIGO}"
+              exit 1
+            fi
+          done
+          echo "Todas las rutas críticas respondieron HTTP 200 OK."
