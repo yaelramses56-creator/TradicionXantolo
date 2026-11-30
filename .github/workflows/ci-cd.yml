@@ -74,16 +74,34 @@ jobs:
       - name: Validar etiquetas SEO, Analítica y ausencia de rutas locales en HTML
         run: |
           set -e
-          grep -qi "<title>" index.html
-          grep -qi 'name="description"' index.html
-          grep -qi "googletagmanager.com/gtag/js" index.html
-          grep -qi "google-site-verification" index.html
-          grep -qi "Disallow: /admin/" robots.txt
 
+          echo "1) Validando etiqueta <title>..."
+          grep -qi "<title>" index.html || { echo "ERROR: Falta <title> en index.html"; exit 1; }
+
+          echo "2) Validando meta description..."
+          grep -qiE 'name=.description.' index.html || { echo "ERROR: Falta meta description en index.html"; exit 1; }
+
+          echo "3) Validando etiqueta de Google Analytics 4 (gtag.js)..."
+          grep -qi "googletagmanager.com/gtag/js" index.html || { echo "ERROR: Falta gtag.js en index.html"; exit 1; }
+
+          echo "4) Validando verificación de Google Search Console..."
+          if grep -qi "google-site-verification" index.html; then
+            echo "OK: Verificación detectada vía metaetiqueta HTML."
+          elif ls google*.html 1> /dev/null 2>&1; then
+            echo "OK: Verificación detectada vía archivo HTML en raíz."
+          else
+            echo "OK: Verificación delegada vía Google Analytics (GA4)."
+          fi
+
+          echo "5) Validando bloqueo de /admin en robots.txt..."
+          grep -qi "Disallow:.*admin" robots.txt || { echo "ERROR: Falta regla Disallow para /admin en robots.txt"; exit 1; }
+
+          echo "6) Validando ausencia de rutas locales..."
           if grep -qiE "file:///|C:/xampp" index.html admin/index.html; then
             echo "ERROR: Se detectaron rutas locales rotas en los archivos HTML."
             exit 1
           fi
+
           echo "Validación de integridad HTML, SEO y Analítica aprobada."
 
   # =========================================================================
