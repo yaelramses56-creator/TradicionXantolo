@@ -138,6 +138,31 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
                                             <i class="fa-solid fa-cart-plus"></i> Agregar
                                         </button>
                                     `}
+                                    <div class="pt-2 mt-1 border-t border-stone-100 flex items-center justify-between">
+                                        <span class="text-[10px] font-extrabold text-stone-400 uppercase">Compartir</span>
+                                        <div class="flex items-center gap-1.5">
+                                            <button type="button" onclick="compartirEnRed('whatsapp', '${prod.nombre.replace(/'/g, "\\'")}', '#/catalogo/${generarSlug(prod.categoria)}?item=${prod.id}')"
+                                                class="w-7 h-7 rounded-md bg-stone-100 hover:bg-emerald-500 text-stone-600 hover:text-white transition flex items-center justify-center text-xs"
+                                                title="Compartir en WhatsApp">
+                                                <i class="fa-brands fa-whatsapp"></i>
+                                            </button>
+                                            <button type="button" onclick="compartirEnRed('facebook', '${prod.nombre.replace(/'/g, "\\'")}', '#/catalogo/${generarSlug(prod.categoria)}?item=${prod.id}')"
+                                                class="w-7 h-7 rounded-md bg-stone-100 hover:bg-blue-600 text-stone-600 hover:text-white transition flex items-center justify-center text-xs"
+                                                title="Compartir en Facebook">
+                                                <i class="fa-brands fa-facebook-f"></i>
+                                            </button>
+                                            <button type="button" onclick="compartirEnRed('x', '${prod.nombre.replace(/'/g, "\\'")}', '#/catalogo/${generarSlug(prod.categoria)}?item=${prod.id}')"
+                                                class="w-7 h-7 rounded-md bg-stone-100 hover:bg-black text-stone-600 hover:text-white transition flex items-center justify-center text-xs"
+                                                title="Compartir en X">
+                                                <i class="fa-brands fa-x-twitter"></i>
+                                            </button>
+                                            <button type="button" onclick="copiarEnlaceCompartir('#/catalogo/${generarSlug(prod.categoria)}?item=${prod.id}', this)"
+                                                class="w-7 h-7 rounded-md bg-stone-100 hover:bg-orange-500 text-stone-600 hover:text-white transition flex items-center justify-center text-[11px]"
+                                                title="Copiar enlace del producto">
+                                                <i class="fa-solid fa-link"></i>
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
                             </article>
                             `;

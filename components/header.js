@@ -1,12 +1,12 @@
 function renderHeader(cartCount = 0, usuarioActual = null) {
-    const headerContainer = document.getElementById("header-container");
-    if (!headerContainer) return;
+  const headerContainer = document.getElementById("header-container");
+  if (!headerContainer) return;
 
-    // Generar el HTML de autenticación dinámico
-    const authHTML = usuarioActual 
-        ? `
+  // Generar el HTML de autenticación dinámico
+  const authHTML = usuarioActual
+    ? `
             <div class="flex items-center gap-3 bg-orange-50 px-3 py-1.5 rounded-lg border border-orange-200">
-                <span class="text-xs font-extrabold text-stone-600">Hola, <span class="text-orange-600">${usuarioActual.nombre.split(' ')[0]}</span></span>
+                <span class="text-xs font-extrabold text-stone-600">Hola, <span class="text-orange-600">${usuarioActual.nombre.split(" ")[0]}</span></span>
                 <span class="text-stone-300">|</span>
                 <button onclick="navegarAVista('mis-compras')" class="text-xs font-extrabold text-stone-700 hover:text-orange-600 transition flex items-center gap-1">
                     <i class="fa-solid fa-box-open"></i> Mis Compras
@@ -15,7 +15,7 @@ function renderHeader(cartCount = 0, usuarioActual = null) {
                 <a href="#" onclick="procesarCerrarSesion(); return false;" class="text-stone-500 hover:text-red-500 text-xs font-bold transition">Salir</a>
             </div>
           `
-        : `
+    : `
             <nav class="flex items-center gap-3 text-xs font-extrabold">
                 <a href="#" onclick="navegarAVista('registro'); return false;" class="text-black hover:text-orange-600 transition">Crea tu cuenta</a>
                 <span class="text-stone-300">|</span>
@@ -23,12 +23,12 @@ function renderHeader(cartCount = 0, usuarioActual = null) {
             </nav>
           `;
 
-    headerContainer.innerHTML = `
+  headerContainer.innerHTML = `
         <header class="bg-white text-stone-800 shadow-md border-b-[3px] border-orange-500">
             <div class="max-w-7xl mx-auto px-4 py-3 space-y-3">
                 <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-4">
                     
-                    <a href="#" onclick="navegarAVista('catalogo'); return false;" class="flex items-center gap-3 shrink-0 group">
+                    <a href="#" onclick="filtrarPorCategoria('Todas'); return false;" class="flex items-center gap-3 shrink-0 group">
                         <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-orange-500 flex items-center justify-center text-white text-xl md:text-2xl shadow-lg shadow-orange-500/30 group-hover:scale-105 transition">
                             <i class="fa-solid fa-masks-theater"></i>
                         </div>
@@ -59,15 +59,20 @@ function renderHeader(cartCount = 0, usuarioActual = null) {
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-4 pt-1 text-xs border-t border-stone-200">
-                    <nav class="flex flex-nowrap overflow-x-auto items-center gap-4 md:gap-5 text-black font-extrabold pb-1 md:pb-0 scrollbar-hide w-full sm:w-auto">
-                        <a href="#" onclick="navegarAVista('catalogo'); filtrarPorCategoria('Todas'); return false;" class="hover:text-orange-600 whitespace-nowrap transition">Catálogo Completo</a>
-                        <a href="#" onclick="navegarAVista('catalogo'); filtrarPorCategoria('Máscaras de Madera'); return false;" class="hover:text-orange-600 whitespace-nowrap transition">Máscaras de Madera</a>
-                        <a href="#" onclick="navegarAVista('catalogo'); filtrarPorCategoria('Kits de Cuadrilla'); return false;" class="hover:text-orange-600 whitespace-nowrap transition">Kits de Cuadrilla</a>
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2 text-xs border-t border-stone-200">
+                    <nav class="flex flex-nowrap overflow-x-auto items-center gap-4 md:gap-5 text-black font-extrabold pb-1 md:pb-0 scrollbar-hide w-full md:w-auto">
+                        <a href="#" onclick="filtrarPorCategoria('Todas'); return false;" class="hover:text-orange-600 whitespace-nowrap transition">Catálogo Completo</a>
+                        <a href="#" onclick="filtrarPorCategoria('Máscaras de Madera'); return false;" class="hover:text-orange-600 whitespace-nowrap transition">Máscaras de Madera</a>
+                        <a href="#" onclick="filtrarPorCategoria('Kits de Cuadrilla'); return false;" class="hover:text-orange-600 whitespace-nowrap transition">Kits de Cuadrilla</a>
+                        <a href="#" onclick="navegarAVista('blog'); return false;" class="hover:text-orange-600 whitespace-nowrap transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-newspaper text-orange-500"></i> Blog
+                        </a>
+                        <button onclick="abrirModalVideoconferencia()" class="whitespace-nowrap bg-stone-900 hover:bg-black text-orange-400 border border-orange-400/50 font-extrabold px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-video"></i> Asesoría en Vivo
+                        </button>
                     </nav>
 
                     <div class="hidden md:flex items-center gap-6">
-                        <!-- AQUI INYECTAMOS EL LOGIN / INFO DE USUARIO -->
                         ${authHTML}
 
                         <button onclick="toggleCartDrawer(true)" class="relative bg-orange-500 hover:bg-orange-600 text-white font-extrabold px-3.5 py-1.5 rounded-lg flex items-center gap-2 transition shadow-sm">

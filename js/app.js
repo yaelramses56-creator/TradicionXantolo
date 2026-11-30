@@ -37,6 +37,8 @@ function aplicarRutaDesdeHash() {
         const encontrada = CATEGORIAS_CATALOGO.find(cat => generarSlug(cat) === slugCategoria);
         estadoApp.vistaActual = "catalogo";
         estadoApp.filtros.categoria = encontrada || "Todas";
+    } else if (hash === "blog" || hash.startsWith("blog/")) {
+        estadoApp.vistaActual = "blog";
     } else if (["catalogo", "pago", "login", "registro", "mis-compras"].includes(hash)) {
         estadoApp.vistaActual = hash;
     }
@@ -50,7 +52,8 @@ function actualizarTituloSEO() {
         "pago": "Finalizar Compra Segura | Tradición Xantolo",
         "mis-compras": "Mis Compras | Tradición Xantolo",
         "login": "Iniciar Sesión | Tradición Xantolo",
-        "registro": "Crear Cuenta | Tradición Xantolo"
+        "registro": "Crear Cuenta | Tradición Xantolo",
+        "blog": "Blog Cultural y Guías de Xantolo | Tradición Xantolo",
     };
     document.title = titulos[estadoApp.vistaActual] || "Tradición Xantolo";
 }
@@ -93,6 +96,8 @@ function actualizarInterfazCompleta() {
         renderVistaRegistro();
     } else if (estadoApp.vistaActual === "mis-compras") {
         renderVistaMisCompras();
+    } else if (estadoApp.vistaActual === "blog") {
+    renderVistaBlog();
     }
 
     // Siempre activo en Catálogo, Mis Compras, Pago, Login y Registro
@@ -454,3 +459,118 @@ function limpiarResaltado(elements, dropdown, clearBtn) {
 }
 
 function escapeRegex(str) { return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+// --- SHARE SOCIAL (FACEBOOK, WHATSAPP, X Y COPIAR ENLACE) ---
+function obtenerUrlAbsoluta(rutaRelativa) {
+    const base = `${window.location.origin}${window.location.pathname}`;
+    return `${base}${rutaRelativa || '#/catalogo'}`;
+}
+
+function compartirEnRed(red, titulo, rutaRelativa) {
+    const url = encodeURIComponent(obtenerUrlAbsoluta(rutaRelativa));
+    const texto = encodeURIComponent(`${titulo} — Descúbrelo en Tradición Xantolo:`);
+    let enlace = "";
+
+    if (red === "whatsapp") {
+        enlace = `https://wa.me/?text=${texto}%20${url}`;
+    } else if (red === "facebook") {
+        enlace = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+    } else if (red === "x") {
+        enlace = `https://twitter.com/intent/tweet?text=${texto}&url=${url}`;
+    }
+
+    if (enlace) {
+        window.open(enlace, "_blank", "noopener,noreferrer,width=640,height=520");
+    }
+}
+
+async function copiarEnlaceCompartir(rutaRelativa, boton) {
+    const urlFinal = obtenerUrlAbsoluta(rutaRelativa);
+    try {
+        await navigator.clipboard.writeText(urlFinal);
+        if (boton) {
+            const iconoOriginal = boton.innerHTML;
+            boton.innerHTML = '<i class="fa-solid fa-check"></i>';
+            setTimeout(() => { boton.innerHTML = iconoOriginal; }, 1800);
+        }
+    } catch {
+        prompt("Copia este enlace para compartir:", urlFinal);
+    }
+}
+
+// --- CONFERENCIAS WEB (WEBCONFERENCE: JITSI MEET / GOOGLE MEET) ---
+function abrirModalVideoconferencia() {
+    const existente = document.getElementById("modal-webconference");
+    if (existente) existente.remove();
+
+    const salaJitsi = "https://meet.jit.si/TradicionXantolo-AsesoriaCuadrillas";
+    const enlaceWhatsAppCita = "https://wa.me/527710000000?text=" + encodeURIComponent(
+        "Hola Tradición Xantolo, me gustaría agendar una videollamada por Google Meet para cotizar máscaras o un kit de cuadrilla."
+    );
+
+    const modal = document.createElement("div");
+    modal.id = "modal-webconference";
+    modal.className = "fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4";
+    modal.innerHTML = `
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-orange-500">
+            <div class="bg-stone-900 text-white px-6 py-4 flex items-center justify-between border-b border-orange-500">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-lg bg-orange-500 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-video"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-black">Asesoría Artesanal por Videoconferencia</h3>
+                        <p class="text-[11px] text-orange-400 font-bold">Atención a cuadrillas y pedidos especiales</p>
+                    </div>
+                </div>
+                <button onclick="cerrarModalVideoconferencia()" class="text-stone-400 hover:text-white text-lg" aria-label="Cerrar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4 text-xs text-stone-700">
+                <p class="font-semibold leading-relaxed">
+                    Elige el canal de conferencia web que prefieras para conversar en vivo con el equipo de <strong>Tradición Xantolo</strong> y ver las piezas en tiempo real:
+                </p>
+
+                <div class="p-4 rounded-xl bg-orange-50 border border-orange-200 space-y-2">
+                    <p class="font-black text-stone-900 text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-tower-broadcast text-orange-600"></i> Sala Instantánea (Jitsi Meet)
+                    </p>
+                    <p class="text-stone-600">Ingresa directo desde tu navegador o celular sin instalar aplicaciones ni crear cuenta.</p>
+                    <a href="${salaJitsi}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-black px-4 py-2.5 rounded-lg transition shadow-sm">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Sala de Videollamada
+                    </a>
+                </div>
+
+                <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+                    <p class="font-black text-stone-900 text-sm flex items-center gap-2">
+                        <i class="fa-brands fa-google text-emerald-600"></i> Agendar sesión por Google Meet
+                    </p>
+                    <p class="text-stone-600">Horario de atención en vivo: lunes a sábado de 10:00 a 19:00 h (Hora Centro).</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <a href="https://meet.google.com/new" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 bg-stone-900 hover:bg-black text-white font-bold px-3.5 py-2 rounded-lg transition">
+                            <i class="fa-solid fa-video"></i> Crear reunión en Google Meet
+                        </a>
+                        <a href="${enlaceWhatsAppCita}" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-2 rounded-lg transition">
+                            <i class="fa-brands fa-whatsapp"></i> Solicitar cita
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) cerrarModalVideoconferencia();
+    });
+    document.body.appendChild(modal);
+}
+
+function cerrarModalVideoconferencia() {
+    const modal = document.getElementById("modal-webconference");
+    if (modal) modal.remove();
+}
