@@ -56,6 +56,13 @@ function actualizarTituloSEO() {
         "blog": "Blog Cultural y Guías de Xantolo | Tradición Xantolo",
     };
     document.title = titulos[estadoApp.vistaActual] || "Tradición Xantolo";
+    if (typeof gtag === "function") {
+        gtag("event", "page_view", {
+            page_title: document.title,
+            page_location: window.location.href,
+            page_path: window.location.pathname + (window.location.hash || "#/catalogo")
+        });
+    }
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
