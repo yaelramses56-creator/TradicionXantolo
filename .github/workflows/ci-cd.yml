@@ -81,9 +81,9 @@ jobs:
           echo "2) Validando meta description..."
           grep -qiE 'name=.description.' index.html || { echo "ERROR: Falta meta description en index.html"; exit 1; }
 
-          echo "3) Validando etiqueta de Google Analytics 4 (gtag.js)..."
-          grep -qi "googletagmanager.com/gtag/js" index.html || { echo "ERROR: Falta gtag.js en index.html"; exit 1; }
-
+          echo "3) Validando etiqueta de analítica (GA4 / GTM)..."
+          grep -qiE "googletagmanager\.com/(gtag/js|gtm\.js)" index.html || { echo "ERROR: Falta etiqueta de Google Analytics o Tag Manager en index.html"; exit 1; }
+          
           echo "4) Validando verificación de Google Search Console..."
           if grep -qi "google-site-verification" index.html; then
             echo "OK: Verificación detectada vía metaetiqueta HTML."
