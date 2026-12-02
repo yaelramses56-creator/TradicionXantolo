@@ -9,13 +9,22 @@
     <meta name="author" content="Tradición Xantolo - Mercado Huasteco">
     <meta name="robots" content="index, follow">
     <meta name="google-site-verification" content="SUSvnqXemUgnk2oncOc2-JWZV9DuGADb-vtebfTFyjI" />
+
+    <!-- Preconexiones tempranas para reducir latencia DNS/TLS -->
+    <link rel="preconnect" href="https://itefhoxpwpreztunzeac.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XTY06NRG2R"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XTY06NRG2R');
-</script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XTY06NRG2R');
+    </script>
 
     <link rel="canonical" href="https://yaelramses56-creator.github.io/TradicionXantolo/">
 
@@ -29,51 +38,81 @@
     <meta property="og:image" content="https://itefhoxpwpreztunzeac.supabase.co/storage/v1/object/public/imagenes-productos/prod_1794241517770.jpg">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+   <!-- Carga no bloqueante de Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
+
+    <!-- Carga no bloqueante de Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+    
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="bg-[#faf8f5] text-stone-800 antialiased min-h-screen flex flex-col">
 
-    <div id="header-container" class="sticky top-0 z-40"></div>
-    <main id="main-view-container" class="flex-1 w-full"></main>
+    <!-- Alturas mínimas reservadas para eliminar el Cumulative Layout Shift (CLS) -->
+    <div id="header-container" class="sticky top-0 z-40 min-h-[116px]"></div>
+    <main id="main-view-container" class="flex-1 w-full min-h-screen"></main>
     <div id="cart-drawer-container"></div>
-    <div id="footer-container" class="w-full"></div>
+    <div id="footer-container" class="w-full min-h-[320px]"></div>
 
-    <!-- SDK DE EMAILJS PARA CORREOS DE CONFIRMACIÓN -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>
-    emailjs.init("EGXnD3N8-DF6R-k8C");
-</script>
-
-    <!-- 0. SDK OFICIAL DE PAYPAL (Con tu Client ID y en MXN) -->
-    <script src="https://www.paypal.com/sdk/js?client-id=AW0_5x59s82cVxqqWG2LEjpa75LQstkShSCd6xr2jdXaFf73H7OBgP92LfSkXlpwZ-Na322zf946zXqm&currency=MXN"></script>
-    
-
-    <!-- 0.1 SDK OFICIAL DE MERCADO PAGO -->
-    <script src="https://sdk.mercadopago.com/js/v2"></script>
-    
-    <!-- 1. Librería de Supabase (Una sola vez) -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- 1. Librería de Supabase -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     
     <!-- 2. Conexión a Base de Datos -->
-    <script src="js/db.js?v=7"></script>
+    <script defer src="js/db.js?v=7"></script>
 
     <!-- 3. Componentes -->
-    <script src="components/header.js?v=3"></script>
-    <script src="components/sidebar.js?v=3"></script>
-    <script src="components/footer.js?v=3"></script>
+    <script defer src="components/header.js?v=3"></script>
+    <script defer src="components/sidebar.js?v=3"></script>
+    <script defer src="components/footer.js?v=3"></script>
     
     <!-- 4. Vistas -->
-    <script src="views/catalogo.js?v=3"></script>
-    <script src="views/carrito.js?v=3"></script>
-    <script src="views/pago.js?v=9"></script>
-    <script src="views/login.js?v=3"></script>
-    <script src="views/registro.js?v=3"></script>
-    <script src="views/misCompras.js?v=1"></script>
-    <script src="views/blog.js?v=1"></script>
+    <script defer src="views/catalogo.js?v=3"></script>
+    <script defer src="views/carrito.js?v=3"></script>
+    <script defer src="views/pago.js?v=9"></script>
+    <script defer src="views/login.js?v=3"></script>
+    <script defer src="views/registro.js?v=3"></script>
+    <script defer src="views/misCompras.js?v=1"></script>
+    <script defer src="views/blog.js?v=1"></script>
     
     <!-- 5. App principal -->
-    <script src="js/app.js?v=3"></script>
+    <script defer src="js/app.js?v=3"></script>
+
+    <!-- 6. Carga bajo demanda de SDKs de pago y correo (PayPal, Mercado Pago, EmailJS) -->
+    <script>
+      (function () {
+        let sdksPagoCargados = false;
+
+        function cargarScriptAsync(src, onLoad) {
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          if (onLoad) s.onload = onLoad;
+          document.body.appendChild(s);
+        }
+
+        function cargarSDKsPago() {
+          if (sdksPagoCargados) return;
+          sdksPagoCargados = true;
+
+          cargarScriptAsync("https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js", function () {
+            if (window.emailjs) emailjs.init("EGXnD3N8-DF6R-k8C");
+          });
+          cargarScriptAsync("https://www.paypal.com/sdk/js?client-id=AW0_5x59s82cVxqqWG2LEjpa75LQstkShSCd6xr2jdXaFf73H7OBgP92LfSkXlpwZ-Na322zf946zXqm&currency=MXN");
+          cargarScriptAsync("https://sdk.mercadopago.com/js/v2");
+        }
+
+        ["pointermove", "scroll", "touchstart", "keydown"].forEach(function (ev) {
+          window.addEventListener(ev, cargarSDKsPago, { once: true, passive: true });
+        });
+
+        if (window.location.hash.includes("pago")) {
+          cargarSDKsPago();
+        }
+      })();
+    </script>
 
 </body>
 </html>
