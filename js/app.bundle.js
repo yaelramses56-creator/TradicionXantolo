@@ -239,52 +239,52 @@ function renderHeader(cartCount = 0, usuarioActual = null) {
   const authHTML = usuarioActual
     ? `
             <div class="flex items-center gap-3 bg-orange-50 px-3 py-1.5 rounded-lg border border-orange-200">
-                <span class="text-xs font-extrabold text-stone-600">Hola, <span class="text-orange-600">${usuarioActual.nombre.split(" ")[0]}</span></span>
-                <span class="text-stone-300">|</span>
-                <button onclick="navegarAVista('mis-compras')" class="text-xs font-extrabold text-stone-700 hover:text-orange-600 transition flex items-center gap-1">
+                <span class="text-xs font-extrabold text-stone-700">Hola, <span class="text-orange-800">${usuarioActual.nombre.split(" ")[0]}</span></span>
+                <span class="text-stone-300" aria-hidden="true">|</span>
+                <button type="button" onclick="navegarAVista('mis-compras')" class="text-xs font-extrabold text-stone-700 hover:text-orange-700 transition flex items-center gap-1">
                     <i class="fa-solid fa-box-open"></i> Mis Compras
                 </button>
-                <span class="text-stone-300">|</span>
-                <a href="#" onclick="procesarCerrarSesion(); return false;" class="text-stone-500 hover:text-red-500 text-xs font-bold transition">Salir</a>
+                <span class="text-stone-300" aria-hidden="true">|</span>
+                <a href="#" onclick="procesarCerrarSesion(); return false;" class="text-stone-700 hover:text-red-700 text-xs font-bold transition">Salir</a>
             </div>
           `
     : `
-            <nav class="flex items-center gap-3 text-xs font-extrabold">
-                <a href="#" onclick="navegarAVista('registro'); return false;" class="text-black hover:text-orange-600 transition">Crea tu cuenta</a>
-                <span class="text-stone-300">|</span>
-                <a href="#" onclick="navegarAVista('login'); return false;" class="text-black hover:text-orange-600 transition">Ingresa</a>
+            <nav aria-label="Cuenta de usuario" class="flex items-center gap-3 text-xs font-extrabold">
+                <a href="#" onclick="navegarAVista('registro'); return false;" class="text-black hover:text-orange-700 transition">Crea tu cuenta</a>
+                <span class="text-stone-300" aria-hidden="true">|</span>
+                <a href="#" onclick="navegarAVista('login'); return false;" class="text-black hover:text-orange-700 transition">Ingresa</a>
             </nav>
           `;
 
   headerContainer.innerHTML = `
-        <header class="bg-white text-stone-800 shadow-md border-b-[3px] border-orange-500">
+        <header class="bg-white text-stone-800 shadow-md border-b-[3px] border-orange-600">
             <div class="max-w-7xl mx-auto px-4 py-3 space-y-3">
                 <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-4">
-                    
+
                     <a href="#" onclick="filtrarPorCategoria('Todas'); return false;" class="flex items-center gap-3 shrink-0 group">
-                        <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-orange-500 flex items-center justify-center text-white text-xl md:text-2xl shadow-lg shadow-orange-500/30 group-hover:scale-105 transition">
+                        <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-orange-700 flex items-center justify-center text-white text-xl md:text-2xl shadow-lg shadow-orange-700/30 group-hover:scale-105 transition">
                             <i class="fa-solid fa-masks-theater"></i>
                         </div>
                         <div>
-                            <span class="text-lg md:text-xl font-black tracking-tight text-orange-600 block leading-none">Tradicion Xantolo</span>
+                            <span class="text-lg md:text-xl font-black tracking-tight text-orange-700 block leading-none">Tradicion Xantolo</span>
                             <span class="text-[9px] md:text-[10px] uppercase tracking-widest text-stone-600 font-extrabold">Mercado Huasteco Oficial</span>
                         </div>
                     </a>
 
-                    <button onclick="toggleCartDrawer(true)" aria-label="Abrir carrito" class="md:hidden relative p-2 text-stone-900 hover:text-orange-500 transition flex items-center justify-center">
+                    <button type="button" onclick="toggleCartDrawer(true)" aria-label="Abrir carrito" class="md:hidden relative p-2 text-stone-900 hover:text-orange-700 transition flex items-center justify-center">
                         <i class="fa-solid fa-cart-shopping text-2xl leading-none"></i>
-                        <span id="header-cart-badge-mobile" class="absolute -top-0.5 -right-0.5 bg-orange-500 text-white text-[10px] leading-none font-black min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center shadow-sm border-2 border-white">
+                        <span id="header-cart-badge-mobile" class="absolute -top-0.5 -right-0.5 bg-orange-700 text-white text-[10px] leading-none font-black min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center shadow-sm border-2 border-white">
                             ${cartCount}
                         </span>
                     </button>
 
                     <div class="relative w-full md:max-w-2xl order-last md:order-none">
-                        <div class="relative flex items-center bg-white rounded-md shadow-inner overflow-hidden border border-stone-300 focus-within:border-orange-500 transition-colors">
-                            <input type="text" id="global-search-input" placeholder="Buscar máscaras, sombreros..." class="w-full pl-4 pr-12 py-2.5 text-sm bg-white text-black font-bold placeholder-stone-500 focus:outline-none">
-                            <button id="clear-search-btn" class="hidden absolute right-12 text-stone-500 hover:text-orange-500 px-2">
+                        <div class="relative flex items-center bg-white rounded-md shadow-inner overflow-hidden border border-stone-300 focus-within:border-orange-700 transition-colors">
+                            <input type="text" id="global-search-input" aria-label="Buscar máscaras, sombreros y vestuario" placeholder="Buscar máscaras, sombreros..." class="w-full pl-4 pr-12 py-2.5 text-sm bg-white text-black font-bold placeholder-stone-500 focus:outline-none">
+                            <button type="button" id="clear-search-btn" aria-label="Limpiar búsqueda" class="hidden absolute right-12 text-stone-600 hover:text-orange-700 px-2">
                                 <i class="fa-solid fa-circle-xmark"></i>
                             </button>
-                            <button id="search-btn-trigger" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2.5 transition border-l border-stone-300">
+                            <button type="button" id="search-btn-trigger" aria-label="Buscar productos" class="bg-orange-700 hover:bg-orange-800 text-white px-4 py-2.5 transition shrink-0">
                                 <i class="fa-solid fa-magnifying-glass"></i>
                             </button>
                         </div>
@@ -293,14 +293,14 @@ function renderHeader(cartCount = 0, usuarioActual = null) {
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-4 pt-2 text-xs border-t border-stone-200">
-                    <nav class="flex flex-nowrap overflow-x-auto items-center gap-4 md:gap-5 text-black font-extrabold pb-1 md:pb-0 scrollbar-hide w-full md:w-auto">
-                        <a href="#" onclick="filtrarPorCategoria('Todas'); return false;" class="hover:text-orange-600 whitespace-nowrap transition">Catálogo Completo</a>
-                        <a href="#" onclick="filtrarPorCategoria('Máscaras de Madera'); return false;" class="hover:text-orange-600 whitespace-nowrap transition">Máscaras de Madera</a>
-                        <a href="#" onclick="filtrarPorCategoria('Kits de Cuadrilla'); return false;" class="hover:text-orange-600 whitespace-nowrap transition">Kits de Cuadrilla</a>
-                        <a href="#" onclick="navegarAVista('blog'); return false;" class="hover:text-orange-600 whitespace-nowrap transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-newspaper text-orange-500"></i> Blog
+                    <nav aria-label="Navegación principal" class="flex flex-nowrap overflow-x-auto items-center gap-4 md:gap-5 text-black font-extrabold pb-1 md:pb-0 scrollbar-hide w-full md:w-auto">
+                        <a href="#" onclick="filtrarPorCategoria('Todas'); return false;" class="hover:text-orange-700 whitespace-nowrap transition">Catálogo Completo</a>
+                        <a href="#" onclick="filtrarPorCategoria('Máscaras de Madera'); return false;" class="hover:text-orange-700 whitespace-nowrap transition">Máscaras de Madera</a>
+                        <a href="#" onclick="filtrarPorCategoria('Kits de Cuadrilla'); return false;" class="hover:text-orange-700 whitespace-nowrap transition">Kits de Cuadrilla</a>
+                        <a href="#" onclick="navegarAVista('blog'); return false;" class="hover:text-orange-700 whitespace-nowrap transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-newspaper text-orange-700"></i> Blog
                         </a>
-                        <button onclick="abrirModalVideoconferencia()" class="whitespace-nowrap bg-stone-900 hover:bg-black text-orange-400 border border-orange-400/50 font-extrabold px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="abrirModalVideoconferencia()" class="whitespace-nowrap bg-stone-900 hover:bg-black text-orange-400 border border-orange-400/50 font-extrabold px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shrink-0">
                             <i class="fa-solid fa-video"></i> Asesoría en Vivo
                         </button>
                     </nav>
@@ -308,10 +308,10 @@ function renderHeader(cartCount = 0, usuarioActual = null) {
                     <div class="hidden md:flex items-center gap-6">
                         ${authHTML}
 
-                        <button onclick="toggleCartDrawer(true)" class="relative bg-orange-500 hover:bg-orange-600 text-white font-extrabold px-3.5 py-1.5 rounded-lg flex items-center gap-2 transition shadow-sm">
+                        <button type="button" onclick="toggleCartDrawer(true)" class="relative bg-orange-700 hover:bg-orange-800 text-white font-extrabold px-3.5 py-1.5 rounded-lg flex items-center gap-2 transition shadow-sm">
                             <i class="fa-solid fa-cart-shopping"></i>
                             <span>Carrito</span>
-                            <span id="header-cart-badge" class="bg-white text-orange-600 text-[11px] font-black px-1.5 py-0.5 rounded-full shadow-inner">
+                            <span id="header-cart-badge" class="bg-white text-orange-700 text-[11px] font-black px-1.5 py-0.5 rounded-full shadow-inner">
                                 ${cartCount}
                             </span>
                         </button>
@@ -329,15 +329,15 @@ function renderSidebar(categoriaActiva = "Todas", ordenActual = "relevancia") {
         <aside class="w-full lg:w-64 shrink-0 space-y-4 md:space-y-6">
             <!-- RECUADRO CON BORDE NARANJA -->
             <div class="bg-white p-4 md:p-5 rounded-xl border-2 border-orange-300 shadow-sm space-y-3">
-                <h3 class="font-black text-xs md:text-sm text-black uppercase tracking-wider border-b border-orange-200 pb-2">
+                <h2 class="font-black text-xs md:text-sm text-black uppercase tracking-wider border-b border-orange-200 pb-2">
                     Categorías
-                </h3>
+                </h2>
                 <ul class="space-y-1 text-sm flex flex-col">
                     ${categorias.map(cat => `
                         <li>
-                            <button onclick="filtrarPorCategoria('${cat}')" class="w-full text-left px-3 py-2 rounded-lg transition flex items-center justify-between ${categoriaActiva === cat ? 'bg-orange-100 text-orange-700 font-black border-l-4 border-orange-500' : 'text-stone-700 hover:bg-orange-50 hover:text-black font-bold'}">
+                            <button type="button" onclick="filtrarPorCategoria('${cat}')" class="w-full text-left px-3 py-2 rounded-lg transition flex items-center justify-between ${categoriaActiva === cat ? 'bg-orange-100 text-orange-800 font-black border-l-4 border-orange-700' : 'text-stone-700 hover:bg-orange-50 hover:text-black font-bold'}">
                                 <span class="text-xs md:text-sm">${cat}</span>
-                                <i class="fa-solid fa-chevron-right text-[9px] opacity-40"></i>
+                                <i class="fa-solid fa-chevron-right text-[9px] opacity-40" aria-hidden="true"></i>
                             </button>
                         </li>
                     `).join('')}
@@ -346,10 +346,10 @@ function renderSidebar(categoriaActiva = "Todas", ordenActual = "relevancia") {
 
             <!-- RECUADRO CON BORDE NARANJA -->
             <div class="bg-white p-4 md:p-5 rounded-xl border-2 border-orange-300 shadow-sm space-y-3">
-                <h3 class="font-black text-xs md:text-sm text-black uppercase tracking-wider border-b border-orange-200 pb-2">
+                <label for="orden-productos" class="block font-black text-xs md:text-sm text-black uppercase tracking-wider border-b border-orange-200 pb-2">
                     Ordenar Productos
-                </h3>
-                <select onchange="cambiarOrdenProductos(this.value)" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs md:text-sm text-black font-bold focus:outline-none focus:border-orange-500 cursor-pointer">
+                </label>
+                <select id="orden-productos" aria-label="Ordenar productos" onchange="cambiarOrdenProductos(this.value)" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs md:text-sm text-black font-bold focus:outline-none focus:border-orange-700 cursor-pointer">
                     <option value="relevancia" ${ordenActual === 'relevancia' ? 'selected' : ''}>Más relevantes</option>
                     <option value="menor-precio" ${ordenActual === 'menor-precio' ? 'selected' : ''}>Menor precio</option>
                     <option value="mayor-precio" ${ordenActual === 'mayor-precio' ? 'selected' : ''}>Mayor precio</option>
@@ -357,8 +357,8 @@ function renderSidebar(categoriaActiva = "Todas", ordenActual = "relevancia") {
             </div>
 
             <div class="hidden lg:block bg-orange-50 text-stone-900 p-5 rounded-xl shadow-sm border-2 border-orange-300 space-y-2">
-                <div class="flex items-center gap-2 text-orange-600 font-black text-sm">
-                    <i class="fa-solid fa-award text-lg"></i>
+                <div class="flex items-center gap-2 text-orange-800 font-black text-sm">
+                    <i class="fa-solid fa-award text-lg" aria-hidden="true"></i>
                     <span>Artesanía 100% Huasteca</span>
                 </div>
                 <p class="text-xs text-black font-medium leading-relaxed search-target">
@@ -374,42 +374,42 @@ function renderFooter() {
   if (!footerContainer) return;
 
   footerContainer.innerHTML = `
-        <footer class="bg-stone-950 text-stone-400 border-t-2 border-orange-600 mt-16">
+        <footer class="bg-stone-950 text-stone-300 border-t-2 border-orange-600 mt-16">
             <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 text-sm">
                 
                 <div class="space-y-3">
-                    <div class="flex items-center gap-2 text-orange-500 font-black text-lg">
-                        <i class="fa-solid fa-masks-theater"></i>
+                    <div class="flex items-center gap-2 text-orange-400 font-black text-lg">
+                        <i class="fa-solid fa-masks-theater" aria-hidden="true"></i>
                         <span class="search-target">Tradicion Xantolo</span>
                     </div>
-                    <p class="text-xs text-stone-500 leading-relaxed search-target">
+                    <p class="text-xs text-stone-300 leading-relaxed search-target">
                         Plataforma líder de comercio electrónico dedicada a preservar y distribuir máscaras de madera e indumentaria de cuadrillas en la Huasteca Hidalguense.
                     </p>
                 </div>
 
                 <div>
-                    <h4 class="text-stone-200 font-bold mb-3 uppercase text-xs tracking-wider">Categorías</h4>
+                    <h2 class="text-stone-100 font-bold mb-3 uppercase text-xs tracking-wider">Categorías</h2>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="#" onclick="filtrarPorCategoria('Máscaras de Madera'); return false;" class="hover:text-orange-500 transition">Máscaras de Madera Pemuche</a></li>
-                        <li><a href="#" onclick="filtrarPorCategoria('Máscaras de Cartonería'); return false;" class="hover:text-orange-500 transition">Máscaras de Cartonería</a></li>
-                        <li><a href="#" onclick="filtrarPorCategoria('Vestuario de Viejos'); return false;" class="hover:text-orange-500 transition">Trajes de Viejos y Comineras</a></li>
-                        <li><a href="#" onclick="filtrarPorCategoria('Kits de Cuadrilla'); return false;" class="hover:text-orange-500 transition">Kits Completos de Cuadrilla</a></li>
-                        <li><a href="#" onclick="navegarAVista('blog'); return false;" class="hover:text-orange-500 transition">Blog Cultural Xantolo</a></li>
+                        <li><a href="#" onclick="filtrarPorCategoria('Máscaras de Madera'); return false;" class="hover:text-orange-400 transition">Máscaras de Madera Pemuche</a></li>
+                        <li><a href="#" onclick="filtrarPorCategoria('Máscaras de Cartonería'); return false;" class="hover:text-orange-400 transition">Máscaras de Cartonería</a></li>
+                        <li><a href="#" onclick="filtrarPorCategoria('Vestuario de Viejos'); return false;" class="hover:text-orange-400 transition">Trajes de Viejos y Comineras</a></li>
+                        <li><a href="#" onclick="filtrarPorCategoria('Kits de Cuadrilla'); return false;" class="hover:text-orange-400 transition">Kits Completos de Cuadrilla</a></li>
+                        <li><a href="#" onclick="navegarAVista('blog'); return false;" class="hover:text-orange-400 transition">Blog Cultural Xantolo</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="text-stone-200 font-bold mb-3 uppercase text-xs tracking-wider">Compra Protegida</h4>
+                    <h2 class="text-stone-100 font-bold mb-3 uppercase text-xs tracking-wider">Compra Protegida</h2>
                     <ul class="space-y-2 text-xs">
-                        <li class="search-target"><i class="fa-solid fa-shield-halved text-orange-600 mr-1.5"></i> Garantía de tallado artesanal</li>
-                        <li class="search-target"><i class="fa-solid fa-truck-fast text-orange-600 mr-1.5"></i> Envíos a toda la Huasteca</li>
-                        <li class="search-target"><i class="fa-regular fa-credit-card text-orange-600 mr-1.5"></i> Meses sin intereses con tarjetas</li>
+                        <li class="search-target"><i class="fa-solid fa-shield-halved text-orange-400 mr-1.5" aria-hidden="true"></i> Garantía de tallado artesanal</li>
+                        <li class="search-target"><i class="fa-solid fa-truck-fast text-orange-400 mr-1.5" aria-hidden="true"></i> Envíos a toda la Huasteca</li>
+                        <li class="search-target"><i class="fa-regular fa-credit-card text-orange-400 mr-1.5" aria-hidden="true"></i> Meses sin intereses con tarjetas</li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="text-stone-200 font-bold mb-3 uppercase text-xs tracking-wider">Centro de Distribución</h4>
-                    <p class="text-xs text-stone-500 search-target leading-relaxed">
+                    <h2 class="text-stone-100 font-bold mb-3 uppercase text-xs tracking-wider">Centro de Distribución</h2>
+                    <p class="text-xs text-stone-300 search-target leading-relaxed">
                         Zona Centro, C.P. 43000<br>
                         Huejutla de Reyes, Hidalgo, México.<br>
                         Atención a cuadrillas y mayoreo.
@@ -417,36 +417,36 @@ function renderFooter() {
                 </div>
 
                 <div class="space-y-3">
-                    <h4 class="text-stone-200 font-bold uppercase text-xs tracking-wider">Comunicación y Redes</h4>
-                    <p class="text-xs text-stone-500 leading-relaxed">
+                    <h2 class="text-stone-100 font-bold uppercase text-xs tracking-wider">Comunicación y Redes</h2>
+                    <p class="text-xs text-stone-300 leading-relaxed">
                         Síguenos en nuestras redes oficiales o conéctate por videoconferencia con nuestros asesores.
                     </p>
                     <div class="flex items-center gap-2 pt-1">
                         <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Tradición Xantolo" title="Facebook Oficial"
-                            class="w-9 h-9 rounded-lg bg-stone-800 hover:bg-blue-600 text-white flex items-center justify-center transition">
-                            <i class="fa-brands fa-facebook-f"></i>
+                            class="w-9 h-9 rounded-lg bg-stone-800 hover:bg-blue-700 text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
                         </a>
                         <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Tradición Xantolo" title="Instagram Oficial"
-                            class="w-9 h-9 rounded-lg bg-stone-800 hover:bg-pink-600 text-white flex items-center justify-center transition">
-                            <i class="fa-brands fa-instagram"></i>
+                            class="w-9 h-9 rounded-lg bg-stone-800 hover:bg-pink-700 text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                         </a>
                         <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube Tradición Xantolo" title="Canal de YouTube"
-                            class="w-9 h-9 rounded-lg bg-stone-800 hover:bg-red-600 text-white flex items-center justify-center transition">
-                            <i class="fa-brands fa-youtube"></i>
+                            class="w-9 h-9 rounded-lg bg-stone-800 hover:bg-red-700 text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-youtube" aria-hidden="true"></i>
                         </a>
                         <a href="https://wa.me/527710000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Business Tradición Xantolo" title="WhatsApp de Atención"
-                            class="w-9 h-9 rounded-lg bg-stone-800 hover:bg-emerald-600 text-white flex items-center justify-center transition">
-                            <i class="fa-brands fa-whatsapp"></i>
+                            class="w-9 h-9 rounded-lg bg-stone-800 hover:bg-emerald-700 text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                         </a>
                     </div>
-                    <button onclick="abrirModalVideoconferencia()"
-                        class="mt-2 inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-black px-3.5 py-2 rounded-lg transition shadow-sm">
-                        <i class="fa-solid fa-video"></i> Sala de Videoconferencia
+                    <button type="button" onclick="abrirModalVideoconferencia()"
+                        class="mt-2 inline-flex items-center gap-2 bg-orange-700 hover:bg-orange-800 text-white text-xs font-black px-3.5 py-2 rounded-lg transition shadow-sm">
+                        <i class="fa-solid fa-video" aria-hidden="true"></i> Sala de Videoconferencia
                     </button>
                 </div>
 
             </div>
-            <div class="bg-black/80 py-4 text-center text-[11px] text-stone-600 border-t border-stone-900">
+            <div class="bg-black/80 py-4 text-center text-[11px] text-stone-300 border-t border-stone-900">
                 © 2026 Tradicion Xantolo S.A. de C.V. - Todos los derechos reservados | Proyecto E-commerce ISC - IT Huejutla.
             </div>
         </footer>
@@ -471,7 +471,7 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
     if (!mainContainer) return;
 
     mainContainer.innerHTML = `
-        <section class="bg-orange-600 bg-papel-picado text-white border-b-2 border-orange-700 shadow-inner">
+        <section class="bg-orange-700 bg-papel-picado text-white border-b-2 border-orange-800 shadow-inner">
             <div class="max-w-7xl mx-auto px-4 py-10 md:py-12 flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
                 <div class="space-y-3 max-w-2xl text-center lg:text-left">
                     <h1 class="text-3xl md:text-5xl font-black leading-tight search-target drop-shadow-md text-white">
@@ -481,7 +481,7 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
                         Equipa tu cuadrilla con máscaras talladas en madera de pemuche y cedro, chirriones de cuero y sombreros de palma real.
                     </p>
                 </div>
-                <div class="hidden lg:block bg-white/20 backdrop-blur-md border border-white/50 p-5 rounded-2xl text-center shrink-0 shadow-lg">
+                <div class="hidden lg:block bg-black/25 backdrop-blur-md border border-white/50 p-5 rounded-2xl text-center shrink-0 shadow-lg">
                     <span class="text-xs uppercase tracking-widest text-white font-extrabold block drop-shadow">Trato Directo</span>
                     <span class="text-3xl font-black text-white block my-1 drop-shadow-md">Artesanos</span>
                     <span class="text-xs text-white block drop-shadow font-bold">100% de la Huasteca Hidalguense</span>
@@ -492,7 +492,7 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
         <section class="max-w-7xl mx-auto px-4 -mt-6 relative z-20">
             <div class="bg-white rounded-xl shadow-md border border-orange-200 p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200">
                 <div class="flex flex-col sm:flex-row items-center sm:justify-center text-center sm:text-left gap-3 px-2 pt-1 sm:pt-0">
-                    <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-lg shrink-0">
+                    <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-lg shrink-0">
                         <i class="fa-solid fa-truck-fast"></i>
                     </div>
                     <div>
@@ -501,7 +501,7 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
                     </div>
                 </div>
                 <div class="flex flex-col sm:flex-row items-center sm:justify-center text-center sm:text-left gap-3 px-2 pt-3 sm:pt-0 sm:pl-4">
-                    <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-lg shrink-0">
+                    <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-lg shrink-0">
                         <i class="fa-solid fa-hand-holding-heart"></i>
                     </div>
                     <div>
@@ -510,7 +510,7 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
                     </div>
                 </div>
                 <div class="flex flex-col sm:flex-row items-center sm:justify-center text-center sm:text-left gap-3 px-2 pt-3 sm:pt-0 sm:pl-4">
-                    <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-lg shrink-0">
+                    <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-lg shrink-0">
                         <i class="fa-solid fa-shield-cat"></i>
                     </div>
                     <div>
@@ -527,17 +527,17 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
             <div class="flex-1 space-y-4 min-w-0">
                 <div class="bg-white px-4 md:px-5 py-3.5 rounded-xl border border-orange-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
                     <h2 class="text-sm md:text-base font-black text-black">
-                        Categoría: <span class="text-orange-600">${estadoFiltros.categoria}</span>
-                        <span class="text-xs font-bold text-stone-500 ml-1">(${productosFiltrados.length} resultados)</span>
+                        Categoría: <span class="text-orange-700">${estadoFiltros.categoria}</span>
+                        <span class="text-xs font-bold text-stone-600 ml-1">(${productosFiltrados.length} resultados)</span>
                     </h2>
                 </div>
 
                 ${productosFiltrados.length === 0
             ? `
                     <div class="bg-white rounded-2xl p-12 text-center border border-orange-300 shadow-sm space-y-3">
-                        <i class="fa-solid fa-masks-theater text-4xl text-orange-300"></i>
+                        <i class="fa-solid fa-masks-theater text-4xl text-orange-700"></i>
                         <h3 class="text-lg font-black text-black">No encontramos productos con ese filtro</h3>
-                        <button onclick="filtrarPorCategoria('Todas')" class="mt-2 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs px-4 py-2 rounded-lg transition shadow-sm">
+                        <button onclick="filtrarPorCategoria('Todas')" class="mt-2 bg-orange-700 hover:bg-orange-800 text-white font-bold text-xs px-4 py-2 rounded-lg transition shadow-sm">
                             Ver catálogo completo
                         </button>
                     </div>
@@ -553,19 +553,19 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
                         : 'loading="lazy"';
 
                     return `
-                            <article class="ml-product-card bg-white rounded-xl overflow-hidden border-2 ${agotado ? "border-stone-300 opacity-90" : "border-orange-300 hover:border-orange-500"} flex flex-col justify-between group">
+                            <article class="ml-product-card bg-white rounded-xl overflow-hidden border-2 ${agotado ? "border-stone-300" : "border-orange-300 hover:border-orange-500"} flex flex-col justify-between group">
                                 <div>
                                     <div class="relative h-48 md:h-56 bg-stone-50 overflow-hidden border-b ${agotado ? "border-stone-200" : "border-orange-200"}">
                                         <img src="${prod.imagen}" alt="${prod.alt}" title="${prod.title}" width="400" height="224" ${cargaImagen} decoding="async" class="w-full h-full object-cover ${agotado ? "grayscale opacity-60" : "group-hover:scale-105"} transition duration-500">
                                         
-                                        <span class="absolute top-3 left-3 bg-white ${agotado ? "text-stone-500 border-stone-300" : "text-orange-600 border-orange-300"} text-[10px] font-black px-2.5 py-1 rounded-md border shadow-sm">
+                                        <span class="absolute top-3 left-3 bg-white ${agotado ? "text-stone-700 border-stone-300" : "text-orange-700 border-orange-300"} text-[10px] font-black px-2.5 py-1 rounded-md border shadow-sm">
                                             ${prod.categoria}
                                         </span>
 
                                         ${agotado
                             ? `
                                             <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                                                <span class="bg-red-600 text-white text-xs font-black uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg border-2 border-white">
+                                                <span class="bg-red-700 text-white text-xs font-black uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg border-2 border-white">
                                                     <i class="fa-solid fa-circle-exclamation mr-1"></i> Agotado
                                                 </span>
                                             </div>
@@ -575,25 +575,25 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
                                     </div>
 
                                     <div class="p-4 space-y-1.5">
-                                        <p class="text-[10px] text-stone-500 font-extrabold uppercase tracking-wider search-target">${prod.artesano}</p>
-                                        <h3 class="text-sm font-black ${agotado ? "text-stone-500" : "text-black"} line-clamp-2 leading-snug search-target">${prod.nombre}</h3>
+                                        <p class="text-[10px] text-stone-600 font-extrabold uppercase tracking-wider search-target">${prod.artesano}</p>
+                                        <h3 class="text-sm font-black ${agotado ? "text-stone-700" : "text-black"} line-clamp-2 leading-snug search-target">${prod.nombre}</h3>
 
                                         <div class="pt-2">
-                                            <span class="text-[11px] text-stone-400 line-through block font-bold">$${prod.precioAnterior.toLocaleString("es-MX")}</span>
+                                            <span class="text-[11px] text-stone-600 line-through block font-bold">$${prod.precioAnterior.toLocaleString("es-MX")}</span>
                                             <div class="flex items-baseline gap-2">
-                                                <span class="text-2xl font-black ${agotado ? "text-stone-400" : "text-black"}">$${prod.precio.toLocaleString("es-MX")}</span>
-                                                ${!agotado ? `<span class="text-[11px] font-black text-orange-600">${prod.descuento}</span>` : ""}
+                                                <span class="text-2xl font-black ${agotado ? "text-stone-600" : "text-black"}">$${prod.precio.toLocaleString("es-MX")}</span>
+                                                ${!agotado ? `<span class="text-[11px] font-black text-orange-700">${prod.descuento}</span>` : ""}
                                             </div>
 
                                             ${agotado
                             ? `
-                                                <p class="text-[11px] font-black text-red-600 mt-1 flex items-center gap-1">
+                                                <p class="text-[11px] font-black text-red-700 mt-1 flex items-center gap-1">
                                                     <i class="fa-solid fa-box-open"></i> Sin existencias por el momento
                                                 </p>
                                             `
                             : stockDisponible <= 3
                                 ? `
-                                                <p class="text-[11px] font-extrabold text-amber-600 mt-1">
+                                                <p class="text-[11px] font-extrabold text-amber-800 mt-1">
                                                     ¡Solo ${stockDisponible === 1 ? "queda 1 pieza" : `quedan ${stockDisponible} piezas`}!
                                                 </p>
                                             `
@@ -610,39 +610,39 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
                                 <div class="p-4 pt-2 space-y-2">
                                     ${agotado
                             ? `
-                                        <button type="button" disabled class="w-full bg-stone-200 text-stone-500 font-black py-2.5 rounded-lg text-xs cursor-not-allowed flex items-center justify-center gap-1.5 border border-stone-300">
+                                        <button type="button" disabled class="w-full bg-stone-200 text-stone-700 font-black py-2.5 rounded-lg text-xs cursor-not-allowed flex items-center justify-center gap-1.5 border border-stone-300">
                                             <i class="fa-solid fa-ban"></i> No disponible
                                         </button>
                                     `
                             : `
-                                        <button onclick="comprarAhora(${prod.id})" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 rounded-lg text-xs transition shadow-sm">
+                                        <button onclick="comprarAhora(${prod.id})" class="w-full bg-orange-700 hover:bg-orange-800 text-white font-bold py-2.5 rounded-lg text-xs transition shadow-sm">
                                             Comprar ahora
                                         </button>
-                                        <button onclick="agregarAlCarrito(${prod.id})" class="w-full bg-orange-50 hover:bg-orange-100 text-orange-700 font-bold py-2 rounded-lg text-xs transition flex items-center justify-center gap-1.5 border border-orange-300">
+                                        <button onclick="agregarAlCarrito(${prod.id})" class="w-full bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold py-2 rounded-lg text-xs transition flex items-center justify-center gap-1.5 border border-orange-300">
                                             <i class="fa-solid fa-cart-plus"></i> Agregar
                                         </button>
                                     `
                         }
                                     <div class="pt-2 mt-1 border-t border-stone-100 flex items-center justify-between">
-                                        <span class="text-[10px] font-extrabold text-stone-400 uppercase">Compartir</span>
+                                        <span class="text-[10px] font-extrabold text-stone-600 uppercase">Compartir</span>
                                         <div class="flex items-center gap-1.5">
                                             <button type="button" onclick="compartirEnRed('whatsapp', '${prod.nombre.replace(/'/g, "\\'")}', '#/catalogo/${generarSlug(prod.categoria)}?item=${prod.id}')"
-                                                class="w-7 h-7 rounded-md bg-stone-100 hover:bg-emerald-500 text-stone-600 hover:text-white transition flex items-center justify-center text-xs"
+                                                class="w-7 h-7 rounded-md bg-stone-100 hover:bg-emerald-700 text-stone-700 hover:text-white transition flex items-center justify-center text-xs"
                                                 title="Compartir en WhatsApp" aria-label="Compartir en WhatsApp">
                                                 <i class="fa-brands fa-whatsapp"></i>
                                             </button>
                                             <button type="button" onclick="compartirEnRed('facebook', '${prod.nombre.replace(/'/g, "\\'")}', '#/catalogo/${generarSlug(prod.categoria)}?item=${prod.id}')"
-                                                class="w-7 h-7 rounded-md bg-stone-100 hover:bg-blue-600 text-stone-600 hover:text-white transition flex items-center justify-center text-xs"
+                                                class="w-7 h-7 rounded-md bg-stone-100 hover:bg-blue-700 text-stone-700 hover:text-white transition flex items-center justify-center text-xs"
                                                 title="Compartir en Facebook" aria-label="Compartir en Facebook">
                                                 <i class="fa-brands fa-facebook-f"></i>
                                             </button>
                                             <button type="button" onclick="compartirEnRed('x', '${prod.nombre.replace(/'/g, "\\'")}', '#/catalogo/${generarSlug(prod.categoria)}?item=${prod.id}')"
-                                                class="w-7 h-7 rounded-md bg-stone-100 hover:bg-black text-stone-600 hover:text-white transition flex items-center justify-center text-xs"
+                                                class="w-7 h-7 rounded-md bg-stone-100 hover:bg-black text-stone-700 hover:text-white transition flex items-center justify-center text-xs"
                                                 title="Compartir en X" aria-label="Compartir en X">
                                                 <i class="fa-brands fa-x-twitter"></i>
                                             </button>
                                             <button type="button" onclick="copiarEnlaceCompartir('#/catalogo/${generarSlug(prod.categoria)}?item=${prod.id}', this)"
-                                                class="w-7 h-7 rounded-md bg-stone-100 hover:bg-orange-500 text-stone-600 hover:text-white transition flex items-center justify-center text-[11px]"
+                                                class="w-7 h-7 rounded-md bg-stone-100 hover:bg-orange-700 text-stone-700 hover:text-white transition flex items-center justify-center text-[11px]"
                                                 title="Copiar enlace del producto" aria-label="Copiar enlace del producto">
                                                 <i class="fa-solid fa-link"></i>
                                             </button>
@@ -674,7 +674,7 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
                         <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
                             <button type="button" aria-label="Reproducir video"
                                     style="width:4rem;height:4rem;"
-                                    class="rounded-full bg-orange-600 hover:bg-orange-500 text-white flex items-center justify-center shadow-xl transition">
+                                    class="rounded-full bg-orange-700 hover:bg-orange-800 text-white flex items-center justify-center shadow-xl transition">
                                 <i class="fa-solid fa-play text-lg" style="margin-left:3px;"></i>
                             </button>
                         </div>
@@ -690,9 +690,9 @@ function renderVistaCatalogo(productosFiltrados, estadoFiltros) {
                     <p class="text-xs md:text-sm text-stone-300 font-medium leading-relaxed">
                         Conoce cómo los maestros mascareros de Tempoal transforman la madera en piezas únicas para las comparsas y cuadrillas de viejos durante la fiesta de Xantolo.
                     </p>
-                    <div class="pt-2 border-t border-stone-800 flex items-center justify-between text-[11px] text-stone-400 font-bold">
-                        <span><i class="fa-solid fa-location-dot text-orange-500 mr-1"></i> Huasteca Veracruzana</span>
-                        <span><i class="fa-regular fa-clock text-orange-500 mr-1"></i> Duración: 00:41 min</span>
+                    <div class="pt-2 border-t border-stone-800 flex items-center justify-between text-[11px] text-stone-300 font-bold">
+                        <span><i class="fa-solid fa-location-dot text-orange-400 mr-1"></i> Huasteca Veracruzana</span>
+                        <span><i class="fa-regular fa-clock text-orange-400 mr-1"></i> Duración: 00:41 min</span>
                     </div>
                 </div>
             </div>
