@@ -68,7 +68,10 @@ function renderHeader(cartCount = 0, usuarioActual = null) {
                             <i class="fa-solid fa-newspaper text-orange-700"></i> Blog
                         </a>
                         <button type="button" onclick="abrirModalVideoconferencia()" class="whitespace-nowrap bg-stone-900 hover:bg-black text-orange-400 border border-orange-400/50 font-extrabold px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shrink-0">
-                            <i class="fa-solid fa-video"></i> Asesoría en Vivo
+                            <i class="fa-solid fa-video" aria-hidden="true"></i> Asesoría en Vivo
+                        </button>
+                        <button type="button" onclick="abrirModalMesaAyuda()" class="whitespace-nowrap bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-300 font-extrabold px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-headset" aria-hidden="true"></i> Mesa de Ayuda
                         </button>
                     </nav>
 

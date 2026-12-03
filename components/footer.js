@@ -68,10 +68,16 @@ function renderFooter() {
                             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                         </a>
                     </div>
-                    <button type="button" onclick="abrirModalVideoconferencia()"
-                        class="mt-2 inline-flex items-center gap-2 bg-orange-700 hover:bg-orange-800 text-white text-xs font-black px-3.5 py-2 rounded-lg transition shadow-sm">
-                        <i class="fa-solid fa-video" aria-hidden="true"></i> Sala de Videoconferencia
-                    </button>
+                    <div class="flex flex-col items-start gap-2 pt-1">
+                        <button type="button" onclick="abrirModalVideoconferencia()"
+                            class="inline-flex items-center gap-2 bg-orange-700 hover:bg-orange-800 text-white text-xs font-black px-3.5 py-2 rounded-lg transition shadow-sm">
+                            <i class="fa-solid fa-video" aria-hidden="true"></i> Sala de Videoconferencia
+                        </button>
+                        <button type="button" onclick="abrirModalMesaAyuda()"
+                            class="inline-flex items-center gap-2 bg-stone-800 hover:bg-stone-700 text-white border border-stone-600 text-xs font-black px-3.5 py-2 rounded-lg transition shadow-sm">
+                            <i class="fa-solid fa-headset" aria-hidden="true"></i> Mesa de Ayuda (Tickets)
+                        </button>
+                    </div>
                 </div>
 
             </div>
