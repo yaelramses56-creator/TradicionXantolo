@@ -229,4 +229,30 @@ async function obtenerComprasUsuarioDB(clienteId) {
         console.error("Error al obtener historial de compras:", error);
         return [];
     }
+
+}
+
+// =========================================================
+// MESA DE AYUDA ITIL (Registro y Consulta de Tickets)
+// =========================================================
+async function registrarTicketSoporte(ticket) {
+    const { data, error } = await supabaseClient
+        .from("tickets_soporte")
+        .insert([ticket])
+        .select()
+        .single();
+
+    if (error) throw error;
+    return data;
+}
+
+async function consultarTicketPorFolio(folio) {
+    const { data, error } = await supabaseClient
+        .from("tickets_soporte")
+        .select("*")
+        .eq("folio", folio.trim().toUpperCase())
+        .maybeSingle();
+
+    if (error) throw error;
+    return data;
 }
